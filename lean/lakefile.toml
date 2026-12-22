@@ -1,0 +1,6 @@
+name = "rotor_quic_bounds"
+version = "0.1.0"
+defaultTargets = ["RotorQuicBounds"]
+
+[[lean_lib]]
+name = "RotorQuicBounds"

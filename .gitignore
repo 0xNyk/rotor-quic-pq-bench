@@ -1,0 +1,19 @@
+# Rust build artifacts
+rust-harness/target/
+
+# Lean 4 build artifacts
+lean/.lake/
+
+# Compiled C binaries
+c-repro/repro_upstream_2048
+c-repro/repro_patched_16384
+c-repro/*.o
+c-repro/*.out
+
+# Local staging drafts (not published to repo)
+DRAFTS.md
+UPSTREAM_FIREDANCER_DRAFT.md
+
+# Upstream checkouts if present
+upstream/
+refs/
