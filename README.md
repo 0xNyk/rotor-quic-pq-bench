@@ -54,7 +54,7 @@ For a 500-tx block at 1 Gbps validator egress plus measured RS CPU (2,000 trials
 Moving from 1,232 B legacy v0 transactions to 12,288 B PQ v2 transactions collapses 32-shred FEC packing **12.5x** (from 25 to 2 txs/set), driving burst-16 FEC repair rate to `65.3%` and 200 ms slot misses to `100.0%` even under Bernoulli loss.
 
 ### 5. Lean 4.36.0 Formal Verification
-`lean/RotorQuicBounds.lean` proves **32 theorems** with **0 `sorry`** and **0 custom axioms** covering exact chained/resigned shred counts, the 12.5x FEC packing collapse, 32:32 RS recovery bounds, Firedancer TX/RX overflow thresholds (`2048UL`, `4096UL`, `8192UL`, `16384UL`), and RFC 9000 3x anti-amplification stall thresholds.
+`lean/RotorQuicBounds.lean` proves **32 theorems** with **0 `sorry`** and **0 custom axioms** covering exact chained/resigned shred counts, the 12.5x FEC packing collapse, 32:32 RS recovery bounds, Firedancer TX/RX overflow thresholds (`2048UL`, `4096UL`, `8192UL`, `16384UL`), and RFC 9000 3x anti-amplification stall thresholds. These are checks of constants. Only the `2048UL` theorems cover the RX side. At the larger sizes the proofs cover the TX flights and only the C reproducer checked RX, and the stall results assume a client that first sends exactly 1,200 B.
 
 ## Reproducing Locally
 
