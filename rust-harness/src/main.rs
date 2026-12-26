@@ -142,8 +142,14 @@ fn main() {
         modeled_rotor_wan_results: rotor_wan,
     };
 
-    let out_path = "/workspace/pq-exp3-rotor-quic/results.json";
+    // Write results.json to the repository root by default; override with ROTOR_QUIC_RESULTS_OUT.
+    let out_path = std::env::var("ROTOR_QUIC_RESULTS_OUT").unwrap_or_else(|_| {
+        std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .join("../results.json")
+            .to_string_lossy()
+            .into_owned()
+    });
     let json = serde_json::to_string_pretty(&full).expect("serialize results");
-    fs::write(out_path, json).expect("write results.json");
+    fs::write(&out_path, json).expect("write results.json");
     println!("\nSaved structured receipts to {}", out_path);
 }
